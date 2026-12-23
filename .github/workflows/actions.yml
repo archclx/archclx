@@ -25,7 +25,6 @@ jobs:
           config_timezone: Asia/Manila
           repositories_skipped: Weight-Calculator, kntjspr.github.io, obsidian-notes, Cheese-N-Bites
 
-          plugin_traffic: yes
           plugin_gists: yes
           plugin_lines: yes
           plugin_lines_history_limit: 3
@@ -74,6 +73,8 @@ jobs:
           plugin_activity_load: 300
           plugin_activity_visibility: all
           plugin_activity_timestamps: yes
+          # GitHub trimmed PR payloads in the events API, so pr and review events crash the plugin
+          plugin_activity_filter: push, issue, comment, ref/create, release, fork
       - name: Follow-up
         uses: lowlighter/metrics@latest
         with:
@@ -95,15 +96,16 @@ jobs:
           plugin_notable_indepth: yes
           plugin_notable_repositories: yes
           plugin_notable_types: commit, pull_request, issue
-      - name: Random code snippet
+          plugin_notable_skipped: spectral-sys/autobump, spectral-sys/aamva-sorter, spectral-sys/openclaw, spectral-sys/mrz-sorter
+      - name: Coding habits
         uses: lowlighter/metrics@latest
         with:
-          filename: metrics.plugin.code.svg
+          filename: metrics.plugin.habits.svg
           token: ${{ secrets.METRICS_TOKEN }}
           user: archclx
           base: ""
-          plugin_code: yes
-          plugin_code_lines: 12
-          plugin_code_load: 400
-          plugin_code_days: 3
-          plugin_code_visibility: public
+          plugin_habits: yes
+          plugin_habits_facts: yes
+          plugin_habits_charts: no
+          plugin_habits_from: 200
+          plugin_habits_days: 14
