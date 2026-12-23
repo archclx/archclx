@@ -10,10 +10,12 @@
 	   <td><img src="./metrics.plugin.languages.svg" alt="languages" /></td> 
    </tr>
    <tr>
-	   <td rowspan="2"><img src="./metrics.plugin.stars.svg" alt="stars" /></td> 
+     <td><img src="./metrics.plugin.activity.svg" alt="activity" /></td>
+     <td><img src="./metrics.plugin.followup.svg" alt="follow-up" /></td>
    </tr>
    <tr>
-	   <td><img src="./metrics.plugin.leetcode.svg" alt="stars" /></td> 
+     <td><img src="./metrics.plugin.notable.svg" alt="notable contributions" /></td>
+     <td><img src="./metrics.plugin.code.svg" alt="code snippet" /></td>
    </tr>
  </table>
 </div>
