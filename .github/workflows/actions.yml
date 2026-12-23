@@ -69,7 +69,7 @@ jobs:
           user: archclx
           base: ""
           plugin_followup: yes
-          plugin_followup_sections: repositories, user
+          plugin_followup_sections: user
           plugin_followup_indepth: yes
       - name: Notable contributions
         uses: lowlighter/metrics@latest
