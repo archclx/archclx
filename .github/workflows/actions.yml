@@ -48,6 +48,7 @@ jobs:
           commits_authoring: archclx, kntjspr, 2081367@g.cu.edu.ph, 65537922+kntjspr@users.noreply.github.com
           plugin_languages: yes
           plugin_languages_indepth: yes
+          plugin_languages_ignored: plpgsql
           plugin_languages_skipped: kntjspr, archclx, Cheese-N-Bites
           plugin_languages_limit: 24
           plugin_languages_threshold: 0%
@@ -56,25 +57,10 @@ jobs:
           plugin_languages_details: bytes-size, percentage, lines
           plugin_languages_analysis_timeout: 15
           plugin_languages_analysis_timeout_repositories: 7.5
-          plugin_languages_categories: markup, programming
-          plugin_languages_recent_categories: markup, programming
+          plugin_languages_categories: programming
+          plugin_languages_recent_categories: programming
           plugin_languages_recent_load: 300
           plugin_languages_recent_days: 14
-      - name: Recent activity
-        uses: lowlighter/metrics@latest
-        with:
-          filename: metrics.plugin.activity.svg
-          token: ${{ secrets.METRICS_TOKEN }}
-          user: archclx
-          base: ""
-          plugin_activity: yes
-          plugin_activity_limit: 5
-          plugin_activity_days: 14
-          plugin_activity_load: 300
-          plugin_activity_visibility: all
-          plugin_activity_timestamps: yes
-          # GitHub trimmed PR payloads in the events API, so pr and review events crash the plugin
-          plugin_activity_filter: push, issue, comment, ref/create, release, fork
       - name: Follow-up
         uses: lowlighter/metrics@latest
         with:
@@ -97,15 +83,22 @@ jobs:
           plugin_notable_repositories: yes
           plugin_notable_types: commit, pull_request, issue
           plugin_notable_skipped: spectral-sys/autobump, spectral-sys/aamva-sorter, spectral-sys/openclaw, spectral-sys/mrz-sorter
-      - name: Coding habits
-        uses: lowlighter/metrics@latest
-        with:
-          filename: metrics.plugin.habits.svg
-          token: ${{ secrets.METRICS_TOKEN }}
-          user: archclx
-          base: ""
-          plugin_habits: yes
-          plugin_habits_facts: yes
-          plugin_habits_charts: no
-          plugin_habits_from: 200
-          plugin_habits_days: 14
+  cards:
+    # Recent activity and coding habits, rendered by our own script (see cards.py)
+    needs: github-metrics
+    if: always()
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/cards.py .
+        env:
+          GH_TOKEN: ${{ secrets.METRICS_TOKEN }}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add metrics.plugin.activity.svg metrics.plugin.habits.svg
+          git diff --cached --quiet || { git commit -m "Update activity and habits cards [skip ci]"; git pull --rebase -q; git push; }
