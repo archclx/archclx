@@ -15,7 +15,7 @@
    </tr>
    <tr>
      <td><img src="./metrics.plugin.notable.svg" alt="notable contributions" /></td>
-     <td><img src="./metrics.plugin.code.svg" alt="code snippet" /></td>
+     <td><img src="./metrics.plugin.habits.svg" alt="coding habits" /></td>
    </tr>
  </table>
 </div>
