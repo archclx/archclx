@@ -12,6 +12,7 @@ from html import escape
 USER = os.environ.get("CARD_USER", "archclx")
 TZ = timezone(timedelta(hours=8))  # Asia/Manila
 DAYS, LIMIT = 14, 5
+SKIP_REPOS = {"archclx/archclx"}  # profile repo: its bot commits would flood the feed
 OUT = sys.argv[1] if len(sys.argv) > 1 else "."
 
 CSS = ("svg{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif;color:#777;font-size:14px}"
@@ -25,6 +26,7 @@ def events():
         r = subprocess.run(["gh", "api", f"users/{USER}/events/public?per_page=100&page={page}"],
                            capture_output=True, text=True, check=True)
         out += json.loads(r.stdout)
+    out = [e for e in out if e["repo"]["name"].lower() not in SKIP_REPOS]
     return out  # the public feed only keeps 90 days / 300 events
 
 
