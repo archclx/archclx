@@ -43,8 +43,6 @@ jobs:
         uses: lowlighter/metrics@latest
         with:
           filename: metrics.plugin.languages.svg
-          debug: yes
-          verbose: yes
           token: ${{ secrets.METRICS_TOKEN }}
           base: repositories
           repositories_batch: 10
