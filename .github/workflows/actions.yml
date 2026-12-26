@@ -43,6 +43,8 @@ jobs:
         uses: lowlighter/metrics@latest
         with:
           filename: metrics.plugin.languages.svg
+          debug: yes
+          verbose: yes
           token: ${{ secrets.METRICS_TOKEN }}
           base: ""
           commits_authoring: archclx, kntjspr, 2081367@g.cu.edu.ph, 65537922+kntjspr@users.noreply.github.com
