@@ -47,6 +47,7 @@ jobs:
           verbose: yes
           token: ${{ secrets.METRICS_TOKEN }}
           base: repositories
+          repositories_batch: 10
           commits_authoring: archclx, kntjspr, 2081367@g.cu.edu.ph, 65537922+kntjspr@users.noreply.github.com
           plugin_languages: yes
           plugin_languages_indepth: yes
